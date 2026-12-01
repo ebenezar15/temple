@@ -665,6 +665,7 @@
       union: () => [sv("circle", { cx: -40, cy: -20, r: 70, fill: gold, opacity: .35 }), sv("circle", { cx: 40, cy: 0, r: 70, fill: green, opacity: .35 }), sv("path", { d: "M0 -60 v80 M-30 -30 h60", stroke: gold, "stroke-width": 8 }), ...[-150, -110, 120, 150].map((x, i) => sv("circle", { cx: x, cy: -50 + i * 30, r: 4, fill: gold }))],
       butterfly: () => [sv("path", { d: "M0 0 Q-70 -90 -60 -10 Q-80 50 0 10 Z", fill: "var(--flame)", opacity: .8 }), sv("path", { d: "M0 0 Q70 -90 60 -10 Q80 50 0 10 Z", fill: gold, opacity: .85 }), sv("rect", { x: -4, y: -30, width: 8, height: 70, rx: 4, fill: "var(--ink)", opacity: .7 }), ...[-150, -120].map((x, i) => sv("circle", { cx: x, cy: 20 - i * 14, r: 8 + i * 2, fill: green, opacity: .6 }))],
       seraphs: () => [...[[-1, -40], [1, -40], [-1, 0], [1, 0], [-1, 40], [1, 40]].map(([d, y]) => sv("path", { d: `M0 ${y} Q${d * 90} ${y - 40} ${d * 100} ${y + 10} Q${d * 60} ${y + 2} 0 ${y + 14} Z`, fill: "var(--flame)", opacity: .55 })), sv("path", { d: "M0 80 Q-20 60 -6 40 Q8 20 -4 0 Q-10 -30 0 -50", stroke: gold, "stroke-width": 14, fill: "none", "stroke-linecap": "round" }), sv("path", { d: "M-16 -50 Q0 -84 16 -50 Q0 -38 -16 -50 Z", fill: gold })],
+      blood: () => [sv("circle", { cx: 0, cy: -10, r: 90, fill: gold, opacity: .22 }), sv("path", { d: "M-8 -120 h16 v40 h40 v16 h-40 v110 h-16 v-110 h-40 v-16 h40 Z", fill: "#6b4a2b" }), ...[-90, 0, 90].map((x, i) => sv("path", { d: `M0 40 C0 70 ${x} 60 ${x} 100`, fill: "none", stroke: "var(--flame)", "stroke-width": 6, opacity: .7 })), sv("path", { d: "M0 10 Q14 34 0 44 Q-14 34 0 10 Z", fill: "var(--flame)" }), sv("path", { d: "M-130 -60 l10 -22 l12 14 l10 -24 l10 24 l12 -14 l10 22 Z", fill: gold, opacity: .8 }), sv("path", { d: "M70 -60 l10 -22 l12 14 l10 -24 l10 24 l12 -14 l10 22 Z", fill: gold, opacity: .8 })],
       zig: () => [...[0, 1, 2].map(i => sv("rect", { x: -140 + i * 40, y: 10 - i * 34, width: 280 - i * 80, height: 34, fill: "#b08a5a", opacity: .6 + i * .12 })), sv("rect", { x: -8, y: -20, width: 16, height: 30, fill: "var(--bg-2)" })]
     };
     g.append(...(art[kind] || art.garden)());
@@ -989,7 +990,7 @@
   /* ---------------- Connections web ---------------- */
   function initWeb() {
     const W = 600, C = W / 2, R = 228;
-    const order = ["eden", "mountain", "adam", "serpent", "seed", "tabernacle", "ark", "temple", "kingpriest", "melchizedek", "prophets", "fivefold", "keys", "sowing", "warfare", "sons", "mind", "angels", "jesus", "church", "newjer", "pentecost", "bethel", "abraham", "shem", "nations", "babylon", "babel"];
+    const order = ["eden", "mountain", "adam", "serpent", "seed", "tabernacle", "ark", "temple", "kingpriest", "melchizedek", "prophets", "fivefold", "keys", "sowing", "warfare", "sons", "mind", "angels", "blood", "jesus", "church", "newjer", "pentecost", "bethel", "abraham", "shem", "nations", "babylon", "babel"];
     const nodes = order.map(id => DATA.web.nodes.find(n => n.id === id));
     const pos = {};
     nodes.forEach((n, i) => { const a = -Math.PI / 2 + i / nodes.length * Math.PI * 2; pos[n.id] = [C + Math.cos(a) * R, C + Math.sin(a) * R, a]; });
@@ -1382,6 +1383,7 @@
 /*@@BODY@@*/
 /*@@VEIL@@*/
 /*@@ANGELS@@*/
+/*@@BLOOD@@*/
   /* ---------------- Multi-page chrome: active page, table of contents, home cards ---------------- */
   function initPages() {
     const pageEl = $(".page");
@@ -1403,7 +1405,7 @@
     });
     $$(".pc-art").forEach(n => n.append(fallbackArt(n.dataset.art, "4/3")));
     // illuminated medallion in each part banner
-    const artFor = { garden: "garden", serpent: "serpent", babel: "zig", kings: "crown", prophets: "star", keys: "keys", sowing: "sower", warfare: "shield", sons: "union", mind: "butterfly", angels: "seraphs", connections: "web" };
+    const artFor = { garden: "garden", serpent: "serpent", babel: "zig", kings: "crown", prophets: "star", keys: "keys", sowing: "sower", warfare: "shield", sons: "union", mind: "butterfly", angels: "seraphs", blood: "blood", connections: "web" };
     const subArt = { secondveil: "union", bodytemple: "temple", supply: "crown", declare: "star", curses: "shield", seated: "crown", farabove: "star" };
     $$("main .part-banner").forEach(pb => {
       const sub = pb.classList.contains("sub-banner");
@@ -1451,6 +1453,7 @@
       [initVlTear, "#vlVeil"], [initVlAtone, "#vlAtone"], [initVlArk, "#vlArk"], [initVlLine, "#vlLine"], [initVlUnion, "#vlOrbit"], [initVlFace, "#vlFace"], [initVlLive, "#vlLive"],
       [initAnBadge, "#anBadge"], [initAnCouncil, "#anCouncil"], [initAnField, "#anField"], [initAnCherub, "#anCherubLine"], [initAnFaces, "#anFaces"], [initAnWheels, "#anWheel"], [initAnSeraph, "#anSeraph"],
       [initAnPrinces, "#anMap"], [initAnGrowth, "#anGrowth"], [initAnChoirs, "#anChoirs"], [initAnJesus, "#anJesus"], [initAnMyths, "#anMyths"], [initAnReview, "#anReview"], [initAnObjections, "#anObjections"],
+      [initBlThesis, "#blThesis"], [initBlThread, "#blThread"], [initBlExodus, "#blExodus"], [initBlReigns, "#blThrones"], [initBlPriest, "#blPriest"], [initBlDirection, "#blDirection"], [initBlCompare, "#blCompare"], [initBlHistory, "#blHistory"], [initBlObjections, "#blObjections"],
       [initWeb, "#webStage"], [initQuiz, "#quizBox"], [initSources, "#sourceList"], [initScroll]];
     steps.forEach(([fn, need]) => { if (need && !$(need)) return; try { fn(); } catch (err) { console.error(fn.name, err); } });
   }

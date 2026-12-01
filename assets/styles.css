@@ -1551,3 +1551,46 @@ ul.ticks li::before { content: "✓"; position: absolute; left: 4px; color: var(
 .rv-row summary::-webkit-details-marker { display: none; }
 .rv-row p { margin: 10px 0 0; color: var(--muted); }
 @media (max-width: 560px) { .rv-row summary { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
+/* ===== Part XII: why the blood was shed ===== */
+.not-this { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--flame); background: color-mix(in srgb, var(--flame) 6%, var(--surface)); }
+.not-this b { color: var(--flame); display: block; }
+.not-this p { margin: 6px 0 0; font-size: .92rem; }
+.tmark { transition: opacity .35s ease; }
+.cbar-g.on rect:nth-of-type(1) { stroke: var(--ink); stroke-width: 1.5; }
+@keyframes blGrowX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes blGrowY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .grow { transform-box: fill-box; transform-origin: left center; animation: blGrowX 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .grow-y { transform-box: fill-box; transform-origin: center bottom; animation: blGrowY 1s cubic-bezier(.2,.8,.2,1) both; }
+  .oil-pour { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease; }
+  .floaters { animation: blFloat 3.2s ease-in infinite; }
+  .death-throne, .grace-throne, .reigners { transition: transform 1.2s cubic-bezier(.2,.8,.2,1), opacity 1s ease; }
+}
+.oil-pour { opacity: 0; transition: opacity .4s; }
+svg.anointed .oil-pour { opacity: 1; stroke-dashoffset: 0; }
+@keyframes blFloat { 0% { transform: translateY(40px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
+.death-throne { transform-box: fill-box; transform-origin: center bottom; }
+svg.overturned .death-throne { transform: translateY(6px) rotate(-12deg) scale(.6); opacity: .35; }
+.strike { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s .6s ease; }
+svg.overturned .strike { stroke-dashoffset: 0; }
+.reigners { opacity: .25; }
+svg.overturned .reigners { opacity: 1; }
+.grace-throne { opacity: .55; }
+svg.overturned .grace-throne { opacity: 1; }
+.dir-earth { fill: var(--eden); fill-opacity: .55; transition: fill .8s; }
+[data-mode="up"] .dir-earth { fill: var(--muted); fill-opacity: .35; }
+.dir-city, .dir-down, .dir-people, .dir-blooms, .dir-up { transition: opacity .8s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+[data-mode="up"] .dir-city, [data-mode="up"] .dir-down, [data-mode="up"] .dir-people, [data-mode="up"] .dir-blooms { opacity: 0; }
+[data-mode="up"] .dir-city { transform: translateY(-60px); }
+[data-mode="down"] .dir-up { opacity: 0; }
+.reign-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rc > b { display: block; font-family: var(--serif, inherit); margin-bottom: 6px; }
+.rc.adam > b { color: var(--muted); } .rc.christ > b { color: var(--accent); }
+.rc-item { border-left: 3px solid var(--line); padding: 4px 0 6px 10px; margin-bottom: 8px; }
+.rc.christ .rc-item { border-left-color: var(--accent); }
+.rc-item strong { display: block; }
+.rc-item p { margin: 4px 0 0; font-size: .88rem; }
+@media (max-width: 560px) { .reign-cols { grid-template-columns: 1fr; } }
+.tag-pill .tdot { margin-right: 6px; vertical-align: 1px; }
+.oil-glow { opacity: 0; transition: opacity 1.2s .8s; } svg.anointed .oil-glow { opacity: 1; }

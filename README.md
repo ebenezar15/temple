@@ -13,6 +13,7 @@ An interactive, animated Bible study in eleven parts:
 - **Part IX: Heaven and Earth United** (the capstone). Ephesians 1:10 and the heaven–earth overlap through the whole story, *anakephalaiōsis* (summing up all things under one head), how every part of the study fits, God's initial plan of Eden filling the earth, Romans 8 and the revealing of the sons of God, *nēpios*, *teknon* and *huios*, the body of Christ, what sons and daughters do as kings and priests, heaven in every sphere of life, and objections answered. It closes with **Beyond the Second Veil: Full Union with God**: the veil torn from top to bottom (an illuminated animation from Eden’s cherubim to the open way), the Day of Atonement and Christ entering once for all, an interactive ark (mercy seat, tablets, manna, budded rod), when the way was fully opened, a John 14:20 union motion graphic with seven pictures of union, and “face to face”.
 - **Part X: Renewing the Mind and Transformation** (a detailed study). Romans 12:2 word by word with a conformed/transformed metamorphosis animation, the Bible's vocabulary of the inner life, how a thought becomes a life (Romans 8:5–6), taking every thought captive, a lie-for-truth exchange tool, the means God uses to renew the mind, the Philippians 4:8 thought filter, 2 Corinthians 3:18 "from one degree of glory to another", moving from an orphan mindset to a son's, a daily renewal tracker, and objections answered.
 - **Part XI: The Heavenly Host** (a field guide with a fact-check). “Angel” as a job title (malʾāk, angelos), the council around the throne, an illustrated field guide to nine kinds of heavenly beings, cherubim through Scripture with Solomon’s cherubim to scale, Ezekiel’s four faces and three readings of them, the wheels within wheels from vehicle to angel to meme, the seraphim as burning serpents, Michael, Gabriel and the princes of the nations (Daniel 10), how ideas about angels grew (1 Enoch, Tobit, Jubilees, the Dead Sea Scrolls), the nine choirs, angels in the life of Jesus, eight myths, and a claim-by-claim review of a popular video against Scripture, scholarship and history.
+- **Part XII: Why the Blood Was Shed** (a whole-Bible study). Not to rescue a powerless church from the earth, but to reverse the dominion of death, restore our identity as sons, and raise kings and priests who reign in life. An animated blood-flow diagram of the three purposes, the scarlet thread across a 66-book map with a purpose chart (32 passages, Genesis 3:21 to Revelation 12:11), the exodus and new exodus in two animated lanes, the two reigns of Romans 5 with a “much more” chart, the ordination of a priest (ear, thumb, toe, then oil), an up-and-away versus heaven-comes-down animation, a flip table and an illustrative emphasis chart comparing the popular evangelical presentation with the whole-Bible gospel, a timeline of how the gospel was narrowed from AD 180 to today (with what the popular gospel gets right), objections and a study guide.
 
 ## Interactive pieces
 
@@ -61,6 +62,7 @@ Text is set in **Avenir Next**. Avenir Next is a commercial typeface: it is used
 | `sons.html` | Part IX: Heaven and Earth United |
 | `mind.html` | Part X: Renewing the Mind |
 | `angels.html` | Part XI: The Heavenly Host |
+| `blood.html` | Part XII: Why the Blood Was Shed |
 | `connections.html` | Connections web, quiz and further reading |
 
 Each part page opens with an "on this page" list of its sections and ends with previous/next links.
@@ -94,6 +96,7 @@ Source lives in `src/`:
 | `src/data-body.js`, `src/app-body.js` | Part I add-on: your body is a temple (temple and cell parallels) |
 | `src/data-veil.js`, `src/app-veil.js` | Part IX add-on: the second veil and full union with God |
 | `src/data-angels.js`, `src/app-angels.js` | Content, fact-check and interactive code for Part XI: the heavenly host |
+| `src/data-blood.js`, `src/app-blood.js` | Content, charts and interactive code for Part XII: why the blood was shed |
 | `src/study.js` | Learning layer: parts menu, progress, saves, notes, My study drawer, journey map |
 | `src/app.js` | Interactive behaviour |
 
