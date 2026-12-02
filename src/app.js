@@ -667,6 +667,7 @@
       seraphs: () => [...[[-1, -40], [1, -40], [-1, 0], [1, 0], [-1, 40], [1, 40]].map(([d, y]) => sv("path", { d: `M0 ${y} Q${d * 90} ${y - 40} ${d * 100} ${y + 10} Q${d * 60} ${y + 2} 0 ${y + 14} Z`, fill: "var(--flame)", opacity: .55 })), sv("path", { d: "M0 80 Q-20 60 -6 40 Q8 20 -4 0 Q-10 -30 0 -50", stroke: gold, "stroke-width": 14, fill: "none", "stroke-linecap": "round" }), sv("path", { d: "M-16 -50 Q0 -84 16 -50 Q0 -38 -16 -50 Z", fill: gold })],
       blood: () => [sv("circle", { cx: 0, cy: -10, r: 90, fill: gold, opacity: .22 }), sv("path", { d: "M-8 -120 h16 v40 h40 v16 h-40 v110 h-16 v-110 h-40 v-16 h40 Z", fill: "#6b4a2b" }), ...[-90, 0, 90].map((x, i) => sv("path", { d: `M0 40 C0 70 ${x} 60 ${x} 100`, fill: "none", stroke: "var(--flame)", "stroke-width": 6, opacity: .7 })), sv("path", { d: "M0 10 Q14 34 0 44 Q-14 34 0 10 Z", fill: "var(--flame)" }), sv("path", { d: "M-130 -60 l10 -22 l12 14 l10 -24 l10 24 l12 -14 l10 22 Z", fill: gold, opacity: .8 }), sv("path", { d: "M70 -60 l10 -22 l12 14 l10 -24 l10 24 l12 -14 l10 22 Z", fill: gold, opacity: .8 })],
       tomb: () => [sv("circle", { cx: 110, cy: -60, r: 60, fill: gold, opacity: .3 }), sv("path", { d: "M-150 60 Q-150 -70 -10 -76 Q130 -70 130 60 Z", fill: "#a8a29a" }), sv("path", { d: "M-60 60 V-6 Q-60 -40 -10 -40 Q40 -40 40 -6 V60 Z", fill: "#2b2b30" }), sv("path", { d: "M-44 60 L-10 -20 L24 60 Z", fill: gold, opacity: .7 }), sv("circle", { cx: 110, cy: 20, r: 46, fill: "#8a847c" }), sv("path", { d: "M-220 60 Q0 30 220 60 V90 H-220 Z", fill: green, opacity: .5 })],
+      olive: () => [sv("circle", { cx: 0, cy: -20, r: 100, fill: gold, opacity: .18 }), sv("path", { d: "M-10 80 Q-14 20 -4 -30 Q0 -50 4 -30 Q14 20 10 80 Z", fill: "#7a5636" }), ...[[-90, -10, green], [90, -16, green], [-70, -60, "#9aa85a"], [70, -64, green], [0, -96, green], [-40, -100, "#9aa85a"], [44, -100, green]].map(([x, y, c]) => sv("ellipse", { cx: x, cy: y, rx: 40, ry: 16, fill: c, opacity: .85 })), sv("path", { d: "M-200 80 Q0 60 200 80 V100 H-200 Z", fill: "#b08a5a", opacity: .5 })],
       zig: () => [...[0, 1, 2].map(i => sv("rect", { x: -140 + i * 40, y: 10 - i * 34, width: 280 - i * 80, height: 34, fill: "#b08a5a", opacity: .6 + i * .12 })), sv("rect", { x: -8, y: -20, width: 16, height: 30, fill: "var(--bg-2)" })]
     };
     g.append(...(art[kind] || art.garden)());
@@ -991,7 +992,7 @@
   /* ---------------- Connections web ---------------- */
   function initWeb() {
     const W = 600, C = W / 2, R = 228;
-    const order = ["eden", "mountain", "adam", "serpent", "seed", "tabernacle", "ark", "temple", "kingpriest", "melchizedek", "prophets", "fivefold", "keys", "sowing", "warfare", "sons", "mind", "angels", "blood", "grave", "jesus", "church", "newjer", "pentecost", "bethel", "abraham", "shem", "nations", "babylon", "babel"];
+    const order = ["eden", "mountain", "adam", "serpent", "seed", "tabernacle", "ark", "temple", "kingpriest", "melchizedek", "prophets", "fivefold", "keys", "sowing", "warfare", "sons", "mind", "angels", "blood", "grave", "promise", "jesus", "church", "newjer", "pentecost", "bethel", "abraham", "shem", "nations", "babylon", "babel"];
     const nodes = order.map(id => DATA.web.nodes.find(n => n.id === id));
     const pos = {};
     nodes.forEach((n, i) => { const a = -Math.PI / 2 + i / nodes.length * Math.PI * 2; pos[n.id] = [C + Math.cos(a) * R, C + Math.sin(a) * R, a]; });
@@ -1386,6 +1387,7 @@
 /*@@ANGELS@@*/
 /*@@BLOOD@@*/
 /*@@GRAVE@@*/
+/*@@PROMISE@@*/
   /* ---------------- Multi-page chrome: active page, table of contents, home cards ---------------- */
   function initPages() {
     const pageEl = $(".page");
@@ -1407,7 +1409,7 @@
     });
     $$(".pc-art").forEach(n => n.append(fallbackArt(n.dataset.art, "4/3")));
     // illuminated medallion in each part banner
-    const artFor = { garden: "garden", serpent: "serpent", babel: "zig", kings: "crown", prophets: "star", keys: "keys", sowing: "sower", warfare: "shield", sons: "union", mind: "butterfly", angels: "seraphs", blood: "blood", grave: "tomb", connections: "web" };
+    const artFor = { garden: "garden", serpent: "serpent", babel: "zig", kings: "crown", prophets: "star", keys: "keys", sowing: "sower", warfare: "shield", sons: "union", mind: "butterfly", angels: "seraphs", blood: "blood", grave: "tomb", promise: "olive", connections: "web" };
     const subArt = { secondveil: "union", bodytemple: "temple", supply: "crown", declare: "star", curses: "shield", seated: "crown", farabove: "star" };
     $$("main .part-banner").forEach(pb => {
       const sub = pb.classList.contains("sub-banner");
@@ -1457,6 +1459,7 @@
       [initAnPrinces, "#anMap"], [initAnGrowth, "#anGrowth"], [initAnChoirs, "#anChoirs"], [initAnJesus, "#anJesus"], [initAnMyths, "#anMyths"], [initAnReview, "#anReview"], [initAnObjections, "#anObjections"],
       [initBlThesis, "#blThesis"], [initBlThread, "#blThread"], [initBlExodus, "#blExodus"], [initBlReigns, "#blThrones"], [initBlPriest, "#blPriest"], [initBlDirection, "#blDirection"], [initBlCompare, "#blCompare"], [initBlHistory, "#blHistory"], [initBlObjections, "#blObjections"],
       [initGvThesis, "#gvThesis"], [initGvHuman, "#gvHuman"], [initGvThread, "#gvThread"], [initGvWords, "#gvWordChart"], [initGvActs, "#gvActs"], [initGvEternal, "#gvEternal"], [initGvTexts, "#gvTextList"], [initGvArc, "#gvArc"], [initGvPictures, "#gvPictures"], [initGvCompare, "#gvCompare"], [initGvHistory, "#gvHistory"], [initGvObjections, "#gvObjections"],
+      [initPmScale, "#pmScale"], [initPmYes, "#pmYes"], [initPmThread, "#pmThread"], [initPmAbraham, "#pmGrow"], [initPmDeut, "#pmDeut"], [initPmOlive, "#pmOlive"], [initPmShadow, "#pmShadow"], [initPmMatrix, "#pmMatrix"], [initPmTexts, "#pmTextList"], [initPmCompare, "#pmCompare"], [initPmHistory, "#pmHistory"], [initPmObjections, "#pmObjections"],
       [initWeb, "#webStage"], [initQuiz, "#quizBox"], [initSources, "#sourceList"], [initScroll]];
     steps.forEach(([fn, need]) => { if (need && !$(need)) return; try { fn(); } catch (err) { console.error(fn.name, err); } });
   }
