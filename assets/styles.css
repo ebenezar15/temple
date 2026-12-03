@@ -1685,3 +1685,51 @@ svg.overturned .grace-throne { opacity: 1; }
   .shadow-grid.go .sh-a { opacity: .55; }
 }
 @media (max-width: 640px) { .sh-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); } .sh-arrow { display: none; } .sh-a small, .sh-b small { letter-spacing: .06em; } }
+
+/* ===== Part XIII addition: freed from the fear of death; the overcomers ===== */
+.ov-x { transition: opacity 1s ease, transform 1.2s cubic-bezier(.5,0,.2,1); transform-box: fill-box; transform-origin: center; }
+.ov-sun, .ov-cross, .ov-christ { opacity: 0; }
+.ov-sun.on, .ov-cross.on, .ov-christ.on { opacity: 1; }
+.ov-cross { transform: translateY(-40px); } .ov-cross.on { transform: none; }
+.ov-christ { transform: translateY(-24px); } .ov-christ.on { transform: none; }
+.ov-h { transition: transform 1.1s cubic-bezier(.5,0,.2,1), opacity 1.1s; transform-box: fill-box; transform-origin: center; }
+.ov-link.on .ov-h.l { transform: translate(-10px, 70px) rotate(-50deg); opacity: .25; }
+.ov-link.on .ov-h.r { transform: translate(12px, 80px) rotate(60deg); opacity: .25; }
+.ov-link.on text { opacity: .35; }
+.ov-devil.on { opacity: .3; }
+.ov-sceptre { transition: transform 1.2s ease; transform-box: fill-box; transform-origin: bottom center; }
+.ov-devil.on .ov-sceptre { transform: rotate(-70deg) translateY(30px); }
+.ov-shackle.on { transform: translateY(90px) rotate(30deg); opacity: 0; }
+.ov-captive { color: #8a847c; fill: #8a847c; transform-origin: bottom center; transform: translateY(26px) rotate(-10deg) scale(.92); }
+.ov-captive.on { transform: none; color: var(--accent); fill: var(--accent); }
+.ov-glow { opacity: 0; transition: opacity 1.2s .4s; } .ov-captive.on .ov-glow { opacity: 1; }
+.ov-captive.on .ov-arm { transform: rotate(-40deg); transform-origin: 440px 180px; transform-box: view-box; }
+.ov-strand { transition: opacity .5s; } .ov-strand.dim { opacity: .35; }
+@media (prefers-reduced-motion: no-preference) {
+  .ov-flow { animation: ovFlow 1.4s linear infinite; }
+  .ov-fall { animation: ovFall 4.5s cubic-bezier(.5,0,.8,.4) infinite; transform-box: view-box; }
+  .ov-orbit { animation: ovSpin 60s linear infinite; transform-origin: 220px 220px; transform-box: view-box; }
+}
+@keyframes ovFlow { to { stroke-dashoffset: -32; } }
+@keyframes ovFall { 0% { transform: translate(0, -150px) rotate(-20deg); opacity: 0; } 15% { opacity: 1; } 70% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(0, 20px); opacity: 0; } }
+@keyframes ovSpin { to { transform: rotate(360deg); } }
+.en-pair { display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); gap: 16px; align-items: center; }
+.en-card { position: relative; overflow: hidden; border: 2px solid var(--c); border-radius: var(--radius); padding: 18px 20px; background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
+.en-card h3 { color: var(--c); margin: 2px 0 8px; }
+.en-card ul { margin: 0 0 12px; padding-left: 18px; }
+.en-how { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.en-how b { display: block; } .en-how span { font-size: .9rem; }
+.en-ico { width: 56px; height: 56px; }
+.en-now { margin: 12px 0 0; font-weight: 700; }
+.en-stamp { position: absolute; top: 14px; right: -6px; transform: rotate(12deg) scale(2.4); opacity: 0; border: 3px solid var(--c); color: var(--c); padding: 2px 10px; border-radius: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .4s; background: var(--surface); }
+.en-pair.go .en-stamp { opacity: 1; transform: rotate(12deg) scale(1); transition-delay: .6s; }
+.en-pair.go .en-card + .en-mid + .en-card .en-stamp { transition-delay: 1.4s; }
+.en-mid { display: grid; justify-items: center; text-align: center; gap: 4px; }
+.en-mid small { color: var(--muted); }
+.en-sting { font-size: 2.2rem; color: var(--flame); line-height: 1; }
+@media (prefers-reduced-motion: no-preference) { .en-pair.go .en-sting { animation: ovSting 2.4s ease-in-out infinite; } }
+@keyframes ovSting { 0%, 100% { transform: translateX(-12px); } 50% { transform: translateX(12px); } }
+@media (max-width: 760px) {
+  .en-pair { grid-template-columns: minmax(0, 1fr); }
+  .en-sting { transform: rotate(90deg); animation: none !important; }
+}

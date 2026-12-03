@@ -1387,6 +1387,7 @@
 /*@@ANGELS@@*/
 /*@@BLOOD@@*/
 /*@@GRAVE@@*/
+/*@@OVERCOME@@*/
 /*@@PROMISE@@*/
   /* ---------------- Multi-page chrome: active page, table of contents, home cards ---------------- */
   function initPages() {
@@ -1458,7 +1459,7 @@
       [initAnBadge, "#anBadge"], [initAnCouncil, "#anCouncil"], [initAnField, "#anField"], [initAnCherub, "#anCherubLine"], [initAnFaces, "#anFaces"], [initAnWheels, "#anWheel"], [initAnSeraph, "#anSeraph"],
       [initAnPrinces, "#anMap"], [initAnGrowth, "#anGrowth"], [initAnChoirs, "#anChoirs"], [initAnJesus, "#anJesus"], [initAnMyths, "#anMyths"], [initAnReview, "#anReview"], [initAnObjections, "#anObjections"],
       [initBlThesis, "#blThesis"], [initBlThread, "#blThread"], [initBlExodus, "#blExodus"], [initBlReigns, "#blThrones"], [initBlPriest, "#blPriest"], [initBlDirection, "#blDirection"], [initBlCompare, "#blCompare"], [initBlHistory, "#blHistory"], [initBlObjections, "#blObjections"],
-      [initGvThesis, "#gvThesis"], [initGvHuman, "#gvHuman"], [initGvThread, "#gvThread"], [initGvWords, "#gvWordChart"], [initGvActs, "#gvActs"], [initGvEternal, "#gvEternal"], [initGvTexts, "#gvTextList"], [initGvArc, "#gvArc"], [initGvPictures, "#gvPictures"], [initGvCompare, "#gvCompare"], [initGvHistory, "#gvHistory"], [initGvObjections, "#gvObjections"],
+      [initGvThesis, "#gvThesis"], [initGvHuman, "#gvHuman"], [initGvThread, "#gvThread"], [initGvWords, "#gvWordChart"], [initGvActs, "#gvActs"], [initGvEternal, "#gvEternal"], [initGvTexts, "#gvTextList"], [initGvArc, "#gvArc"], [initGvChain, "#gvChain"], [initGvEnemies, "#gvEnemies"], [initGvStrands, "#gvStrands"], [initGvOvercomers, "#gvPromises"], [initGvPictures, "#gvPictures"], [initGvCompare, "#gvCompare"], [initGvHistory, "#gvHistory"], [initGvObjections, "#gvObjections"],
       [initPmScale, "#pmScale"], [initPmYes, "#pmYes"], [initPmThread, "#pmThread"], [initPmAbraham, "#pmGrow"], [initPmDeut, "#pmDeut"], [initPmOlive, "#pmOlive"], [initPmShadow, "#pmShadow"], [initPmMatrix, "#pmMatrix"], [initPmTexts, "#pmTextList"], [initPmCompare, "#pmCompare"], [initPmHistory, "#pmHistory"], [initPmObjections, "#pmObjections"],
       [initWeb, "#webStage"], [initQuiz, "#quizBox"], [initSources, "#sourceList"], [initScroll]];
     steps.forEach(([fn, need]) => { if (need && !$(need)) return; try { fn(); } catch (err) { console.error(fn.name, err); } });
