@@ -194,3 +194,28 @@
     pick("b", 3);
     flipCompare("#gvOvCompare", "#gvOvFlip", OV().compare, ["Escape the enemy", "Overcome the enemy"]);
   }
+
+  function initGvUnion() {
+    const U = OV().union, W = 1000, H = 250, n = U.length, bw = 124, bh = 96, y = 92;
+    const xs = U.map((_, i) => 74 + i * (W - 148) / (n - 1));
+    const col = s => s === "death" ? "var(--babel)" : s === "turn" ? "var(--flame)" : "var(--accent)";
+    const wrap = (s, m) => { const o = []; let l = ""; s.split(" ").forEach(w => { if ((l + " " + w).trim().length > m && l) { o.push(l); l = w; } else l = (l + " " + w).trim(); }); if (l) o.push(l); return o; };
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Flowchart of Romans 6: baptized into his death, old man crucified, died to sin once for all, sin has no dominion, death has no dominion, reign in life, they did not love their lives to the death", style: { minWidth: "780px" } });
+    svg.append(sv("defs", {}, sv("marker", { id: "unArr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, sv("path", { d: "M0 0 L10 5 L0 10 Z", fill: "var(--muted)" }))),
+      sv("rect", { x: xs[0] - bw / 2 - 6, y: 30, width: xs[2] - xs[0] + bw + 12, height: 26, rx: 13, fill: "var(--babel)", "fill-opacity": .14 }), txt((xs[0] + xs[2]) / 2, 47, "united with him in the likeness of his death (Rom 6:5)", { "font-size": 11, fill: "var(--babel)" }),
+      sv("rect", { x: xs[4] - bw / 2 - 6, y: 30, width: xs[6] - xs[4] + bw + 12, height: 26, rx: 13, fill: "var(--accent)", "fill-opacity": .16 }), txt((xs[4] + xs[6]) / 2, 47, "…in the likeness of his resurrection (Rom 6:5)", { "font-size": 11, fill: "var(--accent)" }));
+    for (let i = 0; i < n - 1; i++) svg.append(sv("path", { d: `M${xs[i] + bw / 2 + 2} ${y + bh / 2} H${xs[i + 1] - bw / 2 - 4}`, stroke: "var(--muted)", "stroke-width": 2, "marker-end": "url(#unArr)" }));
+    const gs = U.map((u, i) => {
+      const g = hit(sv("g", { class: "fnode un-node", tabindex: "0", role: "button", "aria-label": `${u.ref}: ${u.t}` }), () => sel(i));
+      const L = wrap(u.t, 17);
+      g.append(sv("rect", { class: "rbg", x: xs[i] - bw / 2, y, width: bw, height: bh, rx: 12, fill: "var(--surface)", stroke: col(u.side), "stroke-width": 2.5 }), txt(xs[i], y + 20, u.ref, { "font-size": 10.5, fill: col(u.side) }),
+        ...L.map((l, k) => txt(xs[i], y + 46 + k * 14 - (L.length - 1) * 7, l, { "font-size": 11.5 })));
+      svg.append(g); return g;
+    });
+    const pulse = sv("circle", { r: 7, fill: "var(--accent)", opacity: 0 });
+    svg.append(pulse, txt(W / 2, H - 14, "The sting of death is sin. Remove sin’s dominion and death loses its own.", { "font-size": 11.5, "font-style": "italic", fill: "var(--muted)" }));
+    $("#gvUnion").append(svg);
+    function sel(i) { gs.forEach((g, j) => { $(".rbg", g).setAttribute("fill", j === i ? "var(--glow)" : "var(--surface)"); g.classList.toggle("lit", j <= i); }); const u = U[i]; info("#gvUnionPanel", `Step ${i + 1} of ${n}`, u.t, u.ref, u.d); }
+    sel(0);
+    onView(svg, () => (async () => { pulse.setAttribute("opacity", 1); for (let i = 0; i < n; i++) { sel(i); if (i < n - 1) await new Promise(r => tween(0, 1, reduceMotion ? 0 : 900, t => { pulse.setAttribute("cx", xs[i] + (xs[i + 1] - xs[i]) * t); pulse.setAttribute("cy", y + bh / 2); if (t >= 1) r(); })); } pulse.setAttribute("opacity", 0); })(), .3);
+  }

@@ -131,3 +131,14 @@ DATA.gv.glossary.push(
   { w: "phobos thanatou", t: "Fear of death", d: "The fear that kept humanity in lifelong slavery (Heb 2:15)." }
 );
 DATA.web.edges.push(["grave", "warfare", "They overcame him by the blood of the Lamb (Rev 12:11)"]);
+
+/* Romans 6: partakers of his death — the flow from union to overcoming */
+DATA.gv.ov.union = [
+  { ref: "Rom 6:3", t: "Baptized into his death", d: "“As many of us as were baptized into Christ Jesus were baptized into His death.” His death is not only for us; we were joined to it.", side: "death" },
+  { ref: "Rom 6:6", t: "Our old man crucified", d: "“Our old man was crucified with Him, that the body of sin might be done away with (katargeō).”", side: "death" },
+  { ref: "Rom 6:10–11", t: "He died to sin once for all", d: "“The death that He died, He died to sin once for all … Likewise you also, reckon yourselves to be dead indeed to sin, but alive to God.”", side: "death" },
+  { ref: "Rom 6:14", t: "Sin has no dominion", d: "“For sin shall not have dominion over you, for you are not under law but under grace.” The sting is drawn.", side: "turn" },
+  { ref: "Rom 6:9", t: "Death has no dominion", d: "“Death no longer has dominion over Him.” Joined to the risen one, death has no master’s claim on us either.", side: "life" },
+  { ref: "Rom 5:17", t: "Reign in life", d: "“Those who receive abundance of grace and of the gift of righteousness will reign in life through the One, Jesus Christ.”", side: "life" },
+  { ref: "Rev 12:11", t: "They did not love their lives to the death", d: "The fruit: a people whom the threat of death cannot govern. They overcome by the blood, their testimony, and a love stronger than death.", side: "life" }
+];

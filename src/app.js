@@ -1382,6 +1382,7 @@
 /*@@FAR@@*/
 /*@@MIND@@*/
 /*@@SANCT@@*/
+/*@@HOLY@@*/
 /*@@BODY@@*/
 /*@@VEIL@@*/
 /*@@ANGELS@@*/
@@ -1449,7 +1450,7 @@
       [initSsGate, "#ssGate"], [initSsStairs, "#ssStairs"], [initSsBabylons, "#ssBabylons"], [initSsDaniels, "#ssDaniels"], [initSsFire, "#ssFire"],
       [initWfLayers, "#wfLayers"], [initWfWords, "#wfWords"], [initWfChain, "#wfChain"], [initWfArmour, "#wfArmour"], [initWfSpeak, "#wfTargets"], [initWfBind, "#wfBind"],
       [initWfTongue, "#wfTongue"], [initWfBuilder, "#wfDeclOut"], [initWfCompare, "#wfCompare"], [initWfCurseLine, "#wfCurseLine"], [initWfShield, "#wfShield"], [initWfBreak, "#wfCurseTargets"],
-      [initWfFree, "#wfFree"], [initWfSit, "#wfSit"], [initWfTreasury, "#wfTreasury"], [initWfDual, "#wfDual"], [initWfHeirs, "#wfHeirs"], [initScPlan, "#scPlan"], [initScFurniture, "#scFurniture"], [initScPrivileges, "#scCompare"], [initFaAbove, "#faAbove"], [initFaBody, "#faBody"], [initFaUntil, "#faUntil"], [initFaEnemies, "#faEnemies"], [initFaDeath, "#faDeath"], [initFaDaily, "#faDaily"], [initFaAssign, "#faAssign"], [initWfSpectrum, "#wfSpectrum"], [initWfRoles, "#wfRoleArt"], [initWfTempt, "#wfTempt"], [initWfRhythm, "#wfRhythm"], [initWfObjections, "#wfObjections"],
+      [initWfFree, "#wfFree"], [initWfSit, "#wfSit"], [initWfTreasury, "#wfTreasury"], [initWfDual, "#wfDual"], [initWfHeirs, "#wfHeirs"], [initScPlan, "#scPlan"], [initScFurniture, "#scFurniture"], [initScPrivileges, "#scCompare"], [initScScene, "#scScene"], [initScCourts, "#scCourts"], [initScFlow, "#scFlow"], [initScWhy, "#scWhy"], [initFaAbove, "#faAbove"], [initFaBody, "#faBody"], [initFaUntil, "#faUntil"], [initFaEnemies, "#faEnemies"], [initFaDeath, "#faDeath"], [initFaDaily, "#faDaily"], [initFaAssign, "#faAssign"], [initWfSpectrum, "#wfSpectrum"], [initWfRoles, "#wfRoleArt"], [initWfTempt, "#wfTempt"], [initWfRhythm, "#wfRhythm"], [initWfObjections, "#wfObjections"],
       [initSnMerge, "#snMerge"], [initSnWord, "#snWord"], [initSnHub, "#snHub"], [initSnExpand, "#snExpand"], [initSnReveal, "#snReveal"], [initSnGrowth, "#snGrowth"],
       [initSnBody, "#snBody"], [initSnLadder, "#snLadder"], [initSnSpheres, "#snSpheres"], [initSnObjections, "#snObjections"],
       [initMnRom, "#mnWords"], [initMnVocab, "#mnVocab"], [initMnPath, "#mnPath"], [initMnCaptive, "#mnCaptive"], [initMnExchange, "#mnLies"], [initMnMeans, "#mnMeans"],
@@ -1459,7 +1460,7 @@
       [initAnBadge, "#anBadge"], [initAnCouncil, "#anCouncil"], [initAnField, "#anField"], [initAnCherub, "#anCherubLine"], [initAnFaces, "#anFaces"], [initAnWheels, "#anWheel"], [initAnSeraph, "#anSeraph"],
       [initAnPrinces, "#anMap"], [initAnGrowth, "#anGrowth"], [initAnChoirs, "#anChoirs"], [initAnJesus, "#anJesus"], [initAnMyths, "#anMyths"], [initAnReview, "#anReview"], [initAnObjections, "#anObjections"],
       [initBlThesis, "#blThesis"], [initBlThread, "#blThread"], [initBlExodus, "#blExodus"], [initBlReigns, "#blThrones"], [initBlPriest, "#blPriest"], [initBlDirection, "#blDirection"], [initBlCompare, "#blCompare"], [initBlHistory, "#blHistory"], [initBlObjections, "#blObjections"],
-      [initGvThesis, "#gvThesis"], [initGvHuman, "#gvHuman"], [initGvThread, "#gvThread"], [initGvWords, "#gvWordChart"], [initGvActs, "#gvActs"], [initGvEternal, "#gvEternal"], [initGvTexts, "#gvTextList"], [initGvArc, "#gvArc"], [initGvChain, "#gvChain"], [initGvEnemies, "#gvEnemies"], [initGvStrands, "#gvStrands"], [initGvOvercomers, "#gvPromises"], [initGvPictures, "#gvPictures"], [initGvCompare, "#gvCompare"], [initGvHistory, "#gvHistory"], [initGvObjections, "#gvObjections"],
+      [initGvThesis, "#gvThesis"], [initGvHuman, "#gvHuman"], [initGvThread, "#gvThread"], [initGvWords, "#gvWordChart"], [initGvActs, "#gvActs"], [initGvEternal, "#gvEternal"], [initGvTexts, "#gvTextList"], [initGvArc, "#gvArc"], [initGvChain, "#gvChain"], [initGvEnemies, "#gvEnemies"], [initGvUnion, "#gvUnion"], [initGvStrands, "#gvStrands"], [initGvOvercomers, "#gvPromises"], [initGvPictures, "#gvPictures"], [initGvCompare, "#gvCompare"], [initGvHistory, "#gvHistory"], [initGvObjections, "#gvObjections"],
       [initPmScale, "#pmScale"], [initPmYes, "#pmYes"], [initPmThread, "#pmThread"], [initPmAbraham, "#pmGrow"], [initPmDeut, "#pmDeut"], [initPmOlive, "#pmOlive"], [initPmShadow, "#pmShadow"], [initPmMatrix, "#pmMatrix"], [initPmTexts, "#pmTextList"], [initPmCompare, "#pmCompare"], [initPmHistory, "#pmHistory"], [initPmObjections, "#pmObjections"],
       [initWeb, "#webStage"], [initQuiz, "#quizBox"], [initSources, "#sourceList"], [initScroll]];
     steps.forEach(([fn, need]) => { if (need && !$(need)) return; try { fn(); } catch (err) { console.error(fn.name, err); } });

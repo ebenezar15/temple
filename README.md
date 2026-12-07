@@ -103,6 +103,7 @@ Source lives in `src/`:
 | `src/data-blood.js`, `src/app-blood.js` | Content, charts and interactive code for Part XII: why the blood was shed |
 | `src/data-grave.js`, `src/app-grave.js` | Content, charts and interactive code for Part XIII; `app-grave.js` also holds shared helpers (66-book thread map, flip table, emphasis chart, text examiner) |
 | `src/data-overcome.js`, `src/app-overcome.js` | Part XIII sections on freedom from the fear of death (Heb 2:14–15) and the overcomers of Revelation (Rev 12:11) |
+| `src/data-holy.js`, `src/app-holy.js` | Part VIII·d sections on the covenant upgrade to priesthood: the veil-opening motion graphic, Herod’s temple courts, the furniture-to-Ephesians flow diagram, the blessing sorter flowchart and the five uses of “in the heavenly places” |
 | `src/data-promise.js`, `src/app-promise.js` | Content, charts and interactive code for Part XIV: one rule for every promise |
 | `src/study.js` | Learning layer: parts menu, progress, saves, notes, My study drawer, journey map |
 | `src/app.js` | Interactive behaviour |
