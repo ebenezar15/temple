@@ -208,3 +208,147 @@
     function sel(i) { gs.forEach((g, j) => $(".rbg", g).setAttribute("fill", j === i ? "var(--glow)" : "var(--surface)")); const f = F[i]; info("#scFivePanel", `“In the heavenly places” · ${i + 1} of 5`, f.who, f.ref, f.d); }
     sel(0);
   }
+
+  /* ===== "And there was no more sea" ===== */
+  function initScSea() {
+    const S = SC().sea;
+    const svg = sv("svg", { viewBox: "0 0 520 400", role: "img", "aria-label": "Morphing scene: the tabernacle laver, Solomon's bronze Sea on twelve oxen with priests washing, the sea of glass before the throne, the overcomers standing on it, and finally no sea but the river of life flowing from the throne" });
+    svg.append(sv("defs", {},
+      sv("linearGradient", { id: "seaW", x1: 0, y1: 0, x2: 1, y2: 0 }, sv("stop", { offset: 0, "stop-color": "#2f6f86" }), sv("stop", { offset: .5, "stop-color": "#6fb3c6" }), sv("stop", { offset: 1, "stop-color": "#2f6f86" })),
+      sv("linearGradient", { id: "seaBr", x1: 0, y1: 0, x2: 0, y2: 1 }, sv("stop", { offset: 0, "stop-color": "#b9813f" }), sv("stop", { offset: 1, "stop-color": "#6e4520" })),
+      sv("linearGradient", { id: "seaG", x1: 0, y1: 0, x2: 1, y2: 1 }, sv("stop", { offset: 0, "stop-color": "#e8f6fb" }), sv("stop", { offset: .5, "stop-color": "#b8e0ec" }), sv("stop", { offset: 1, "stop-color": "#f4fbfd" })),
+      sv("linearGradient", { id: "seaRv", x1: 0, y1: 0, x2: 0, y2: 1 }, sv("stop", { offset: 0, "stop-color": "#fff6d6" }), sv("stop", { offset: 1, "stop-color": "#7cc6dc" }))),
+      sv("rect", { x: 0, y: 338, width: 520, height: 62, fill: "var(--line)", "fill-opacity": .35 }));
+    const G = name => { const g = sv("g", { class: "sg", "data-g": name }); svg.append(g); return g; };
+    // throne and rainbow (Rev 4:3)
+    const throne = G("throne");
+    throne.append(sv("path", { d: "M150 120 A110 70 0 0 1 370 120", fill: "none", stroke: "#4fae7b", "stroke-width": 6, "stroke-opacity": .55 }), sv("path", { d: "M160 120 A100 62 0 0 1 360 120", fill: "none", stroke: "var(--accent)", "stroke-width": 4, "stroke-opacity": .5 }),
+      sv("circle", { class: "pulse", cx: 260, cy: 92, r: 30, fill: "var(--accent)", "fill-opacity": .25 }), sv("path", { d: "M242 112 V78 Q260 66 278 78 V112 Z", fill: "var(--accent)" }), sv("rect", { x: 236, y: 108, width: 48, height: 8, rx: 2, fill: "var(--accent)" }), txt(260, 44, "the throne", { "font-size": 10.5, fill: "var(--accent)" }));
+    // laver on a stand (Exod 30)
+    const laver = G("laver");
+    laver.append(sv("path", { d: "M250 336 L256 262 H264 L270 336 Z", fill: "url(#seaBr)" }), sv("rect", { x: 236, y: 332, width: 48, height: 6, fill: "#6e4520" }),
+      sv("path", { d: "M200 230 Q206 266 260 266 Q314 266 320 230 Z", fill: "url(#seaBr)" }), sv("ellipse", { cx: 260, cy: 230, rx: 60, ry: 11, fill: "#8a5a2b" }), sv("ellipse", { class: "s-water", cx: 260, cy: 230, rx: 54, ry: 8, fill: "url(#seaW)" }));
+    // Solomon's Sea on twelve oxen
+    const sea = G("sea");
+    [150, 205, 260, 315, 370].forEach((x, i) => sea.append(sv("g", {}, sv("rect", { x: x - 18, y: 290, width: 36, height: 34, rx: 8, fill: "#8a5a2b" }), sv("rect", { x: x - 14, y: 322, width: 7, height: 16, fill: "#6e4520" }), sv("rect", { x: x + 7, y: 322, width: 7, height: 16, fill: "#6e4520" }),
+      sv("circle", { cx: x, cy: 300, r: 11, fill: "#9a6a35" }), sv("path", { d: `M${x - 10} 294 q-10 -8 -6 -16 M${x + 10} 294 q10 -8 6 -16`, stroke: "#e8d9b0", "stroke-width": 3, fill: "none", "stroke-linecap": "round" }))));
+    sea.append(sv("path", { d: "M110 170 Q118 272 210 284 L310 284 Q402 272 410 170 Z", fill: "url(#seaBr)" }), sv("ellipse", { cx: 260, cy: 170, rx: 152, ry: 24, fill: "#8a5a2b" }),
+      sv("ellipse", { class: "s-water", cx: 260, cy: 170, rx: 142, ry: 18, fill: "url(#seaW)" }),
+      ...Array.from({ length: 13 }, (_, i) => { const x = 128 + i * 22, y = 180 + Math.sin(i / 12 * Math.PI) * 14; return sv("path", { d: `M${x - 8} ${y} q8 -12 16 0`, fill: "none", stroke: "#d8b26a", "stroke-width": 2 }); }));
+    const dim = G("dim");
+    dim.append(sv("path", { d: "M108 132 H412 M108 126 V138 M412 126 V138", stroke: "var(--muted)", "stroke-width": 1.5 }), txt(260, 124, "10 cubits brim to brim (about 4.5 m)", { "font-size": 10.5, fill: "var(--muted)" }),
+      sv("path", { d: "M440 170 V284 M434 170 H446 M434 284 H446", stroke: "var(--muted)", "stroke-width": 1.5 }), txt(452, 230, "5 cubits", { "font-size": 10.5, fill: "var(--muted)", "text-anchor": "start" }),
+      txt(260, 362, "12 oxen, 3 facing each direction · 30 cubits around · lily-blossom brim", { "font-size": 10.5, fill: "var(--muted)" }));
+    // priest washing
+    const pr = G("priest");
+    pr.append(person(462, 290, .9, "#8a7a5c"), sv("path", { d: "M452 262 L430 196", stroke: "#8a7a5c", "stroke-width": 5, "stroke-linecap": "round" }), ...[0, 1, 2].map(k => sv("circle", { class: "s-drop", cx: 432 - k * 5, cy: 204, r: 3, fill: "#6fb3c6", style: { animationDelay: k * .35 + "s" } })), txt(462, 318, "a priest washes", { "font-size": 10.5, fill: "var(--muted)" }));
+    // sea of glass
+    const glass = G("glass");
+    glass.append(sv("ellipse", { cx: 260, cy: 262, rx: 232, ry: 40, fill: "url(#seaG)", stroke: "#cfe9f1", "stroke-width": 2 }), ...[[150, 254], [230, 270], [320, 250], [380, 272], [200, 244]].map(([x, y], i) => sv("path", { class: "s-spark", d: `M${x} ${y - 6} L${x + 2} ${y} L${x} ${y + 6} L${x - 2} ${y} Z`, fill: "#fff", style: { animationDelay: i * .4 + "s" } })), txt(260, 318, "“like crystal”", { "font-size": 11, fill: "var(--muted)", "font-style": "italic" }));
+    const fire = G("fire");
+    fire.append(...[60, 110, 170, 350, 410, 460].map((x, i) => sv("path", { class: "s-flame", d: `M${x} ${262 - Math.abs(260 - x) * .05} q-8 -14 0 -28 q8 14 0 28 Z`, fill: "var(--flame)", "fill-opacity": .7, style: { animationDelay: i * .2 + "s" } })),
+      ...[200, 235, 270, 305].map(x => person(x, 262, .6, "#6f6450")), ...[200, 235, 270, 305].map(x => sv("path", { d: `M${x + 8} 246 q6 -10 0 -18`, stroke: "var(--accent)", "stroke-width": 2, fill: "none" })));
+    // river of life and trees (Rev 22:1–2)
+    const river = G("river");
+    river.append(sv("path", { d: "M252 118 C252 200 216 260 196 338 L324 338 C304 260 268 200 268 118 Z", fill: "url(#seaRv)", "fill-opacity": .9 }),
+      sv("path", { class: "s-flow", d: "M260 120 C260 200 250 270 252 336", stroke: "#fff", "stroke-width": 3, fill: "none", "stroke-dasharray": "6 14" }),
+      ...[[150, 300], [370, 300], [176, 240], [344, 240]].map(([x, y]) => sv("g", {}, sv("rect", { x: x - 3, y, width: 6, height: 38, fill: "#6b4a2b" }), sv("circle", { cx: x, cy: y - 4, r: 20, fill: "var(--eden)" }), ...[[-8, -6], [6, -10], [2, 4]].map(([a, b]) => sv("circle", { cx: x + a, cy: y + b, r: 3, fill: "var(--flame)" })))),
+      txt(260, 362, "a pure river of water of life (Rev 22:1)", { "font-size": 11, fill: "var(--muted)" }));
+    const lab = txt(260, 388, "", { "font-size": 13, class: "gv-lab" }); svg.append(lab);
+    $("#scSea").append(svg);
+    const vis = { laver: ["laver"], sea: ["sea", "dim"], wash: ["sea", "priest"], glass: ["glass", "throne"], fire: ["glass", "fire", "throne"], none: ["river", "throne"] };
+    const groups = $$(".sg", svg);
+    const btns = S.map((s, i) => el("button", { class: "chip", type: "button", text: `${i + 1}. ${s.t.replace(/^(The|A) (.)/, (m, a, c) => c.toUpperCase())}`, onclick: () => sel(i) }));
+    $("#scSeaBtns").append(...btns);
+    function sel(i) {
+      selectSet(btns, i); const s = S[i];
+      groups.forEach(g => g.classList.toggle("on", vis[s.k].includes(g.dataset.g)));
+      lab.textContent = s.cap;
+      info("#scSeaPanel", `Stage ${i + 1} of ${S.length}`, s.t, s.ref, s.d, i === S.length - 1 ? [el("p", { class: "use", text: "In place of the basin of washing: a river of life. Not another ritual, but the presence of God." })] : null);
+    }
+    sel(0);
+    let playing = false;
+    const play = async () => { if (playing) return; playing = true; for (let i = 0; i < S.length; i++) { sel(i); await sleep(i ? 2200 : 400); } playing = false; };
+    $("#scSeaPlay").addEventListener("click", play);
+    onSee(svg, () => setTimeout(play, reduceMotion ? 0 : 400));
+  }
+
+  function initScNoSea() {
+    // wave thread
+    const T = SC().seaThread, K = SC().seaKeys, col = k => K.find(x => x[0] === k)[2];
+    const W = 1000, H = 350, x0 = 70, x1 = 940, mid = 150, n = T.length, xs = T.map((_, i) => x0 + i * (x1 - x0) / (n - 1)), amp = a => a / 100 * 38;
+    const ampAt = x => { if (x <= xs[0]) return amp(T[0].a); for (let i = 1; i < n; i++) if (x <= xs[i]) { const t = (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return amp(T[i - 1].a + (T[i].a - T[i - 1].a) * t); } return 0; };
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "A wave across the Bible: from the deep in Genesis through the flood, the Red Sea, the temple Sea, the beasts from the sea and Jesus stilling the storm, settling to a still sea of glass and ending flat at no more sea", style: { minWidth: "760px" } });
+    svg.append(sv("defs", {}, sv("linearGradient", { id: "seaFill", x1: 0, y1: 0, x2: 0, y2: 1 }, sv("stop", { offset: 0, "stop-color": "#3d8aa3", "stop-opacity": .35 }), sv("stop", { offset: 1, "stop-color": "#3d8aa3", "stop-opacity": .02 }))));
+    const area = sv("path", { fill: "url(#seaFill)" }), line = sv("path", { fill: "none", stroke: "#3d8aa3", "stroke-width": 3 });
+    svg.append(area, line, sv("line", { x1: x1, y1: mid - 50, x2: x1, y2: mid + 60, stroke: "var(--accent)", "stroke-dasharray": "4 5" }), txt(x1, mid - 58, "no more sea", { "font-size": 11, fill: "var(--accent)" }));
+    let ph = 0;
+    const draw = () => { let d = ""; for (let x = x0 - 20; x <= x1; x += 4) { const y = mid + ampAt(x) * Math.sin(x / 20 + ph) * (x < x0 ? 1 : 1); d += (d ? " L" : "M") + x + " " + y.toFixed(1); } line.setAttribute("d", d); area.setAttribute("d", d + ` L${x1} ${mid + 70} L${x0 - 20} ${mid + 70} Z`); };
+    draw();
+    let run = false, raf = 0, last = 0;
+    const tick = t => { if (!run) return; if (t - last > 33) { ph += .12; draw(); last = t; } raf = requestAnimationFrame(tick); };
+    if (!reduceMotion) new IntersectionObserver(es => es.forEach(e => { run = e.isIntersecting; if (run) raf = requestAnimationFrame(tick); else cancelAnimationFrame(raf); }), { threshold: .1 }).observe(svg);
+    const gs = T.map((t, i) => {
+      const g = hit(sv("g", { class: "fnode", tabindex: "0", role: "button", "aria-label": `${t.ref}: ${t.t}` }), () => pick(i)), y = mid - amp(t.a) - 22;
+      g.append(sv("line", { x1: xs[i], y1: y + 9, x2: xs[i], y2: mid + 74, stroke: col(t.k), "stroke-opacity": .35, "stroke-dasharray": "2 4" }), sv("circle", { class: "rbg", cx: xs[i], cy: y, r: 9, fill: "var(--surface)", stroke: col(t.k), "stroke-width": 3 }),
+        ...tlines(xs[i], mid + 92 + (i % 2) * 44, wrapWords(t.t, 16), { "font-size": 10.5 }, 12), txt(xs[i], mid + 92 + (i % 2) * 44 + wrapWords(t.t, 16).length * 12, t.ref, { "font-size": 9.5, fill: col(t.k) }));
+      svg.append(g); return { g, t };
+    });
+    $("#scSeaThread").append(svg);
+    const chips = [["all", "All"], ...K].map(([k, t]) => el("button", { class: "chip", type: "button", text: t, onclick: () => filt(k) }));
+    $("#scSeaKeys").append(...chips);
+    function filt(k) { selectSet(chips, k === "all" ? 0 : K.findIndex(x => x[0] === k) + 1); gs.forEach(o => o.g.style.opacity = k === "all" || o.t.k === k ? 1 : .18); const i = gs.findIndex(o => k === "all" || o.t.k === k); if (k !== "all") pick(i); }
+    function pick(i) { gs.forEach((o, j) => $(".rbg", o.g).setAttribute("fill", j === i ? "var(--glow)" : "var(--surface)")); const t = T[i], kk = K.find(x => x[0] === t.k); info("#scSeaThreadPanel", `${kk[1]} · ${i + 1} of ${n}`, t.t, t.ref, t.d); }
+    selectSet(chips, 0); pick(n - 1);
+
+    // convergence
+    const Mn = SC().seaMeanings, C = 220;
+    const cv = sv("svg", { viewBox: "0 0 440 400", role: "img", "aria-label": "Four things the sea stood for, washing, chaos, death and separation, all flow into one centre: no more sea" });
+    const pos = [[78, 70], [362, 70], [78, 330], [362, 330]];
+    const cg = Mn.map((m, i) => {
+      const [x, y] = pos[i], c = col(m.k), p = `M${x} ${y} Q${(x + C) / 2 + (i % 2 ? -40 : 40)} ${(y + 200) / 2} ${C} 200`;
+      cv.append(sv("path", { class: "draw", d: p, fill: "none", stroke: c, "stroke-width": 3, pathLength: 1, "stroke-opacity": .7 }));
+      if (!reduceMotion) { const dot = sv("circle", { r: 5, fill: c }); dot.append(sv("animateMotion", { dur: "2.8s", begin: i * .5 + "s", repeatCount: "indefinite", path: p })); cv.append(dot); }
+      const g = hit(sv("g", { class: "fnode", tabindex: "0", role: "button", "aria-label": m.t }), () => pk(i));
+      g.append(sv("circle", { class: "rbg", cx: x, cy: y, r: 46, fill: "var(--surface)", stroke: c, "stroke-width": 3 }), sv("path", { d: `M${x - 22} ${y - 14} q5.5 -6 11 0 t11 0 t11 0 t11 0`, fill: "none", stroke: c, "stroke-width": 2 }), ...tlines(x, y + 6, wrapWords(m.t, 12), { "font-size": 11, fill: c }, 13));
+      cv.append(g); return g;
+    });
+    cv.append(sv("circle", { class: "pulse", cx: C, cy: 200, r: 72, fill: "var(--accent)", "fill-opacity": .14 }), sv("circle", { cx: C, cy: 200, r: 58, fill: "var(--surface)", stroke: "var(--accent)", "stroke-width": 3 }),
+      sv("path", { d: `M${C - 30} 176 H${C + 30}`, stroke: "#3d8aa3", "stroke-width": 3 }), sv("path", { d: `M${C - 30} 168 L${C + 30} 184 M${C + 30} 168 L${C - 30} 184`, stroke: "var(--flame)", "stroke-width": 2.5 }),
+      txt(C, 206, "no more sea", { "font-size": 14, fill: "var(--accent)" }), txt(C, 224, "Rev 21:1", { "font-size": 10.5, fill: "var(--muted)" }));
+    $("#scSeaMeet").append(cv);
+    function pk(i) { cg.forEach((g, j) => $(".rbg", g).setAttribute("fill", j === i ? "var(--glow)" : "var(--surface)")); const m = Mn[i]; info("#scSeaMeetPanel", `What the sea stood for · ${i + 1} of 4`, m.t, m.ref, m.d, [el("p", { class: "use", text: "“Behold, the tabernacle of God is with men, and He will dwell with them” (Rev 21:3). Nothing is left to wash away, to fear, to hold the dead, or to keep us apart." })]); }
+    pk(0);
+
+    // two-lane race
+    const L = SC().lanes, LW = 1000;
+    const ls = sv("svg", { viewBox: `0 0 ${LW} 290`, role: "img", "aria-label": "Two lanes: the old order passes six stops and gates, from the outer court to the most holy place for the high priest once a year; in Christ, three stops lead straight into most holy place access", style: { minWidth: "760px" } });
+    const lane = (y, title, steps, c) => {
+      ls.append(sv("rect", { x: 10, y: y - 52, width: LW - 20, height: 118, rx: 14, fill: c, "fill-opacity": .07 }), txt(24, y - 34, title, { "text-anchor": "start", "font-size": 11, fill: c, "letter-spacing": ".1em" }));
+      const xs2 = steps.map((_, i) => 90 + i * (LW - 180) / (steps.length - 1));
+      ls.append(sv("path", { d: `M${xs2[0]} ${y} H${xs2[xs2.length - 1]}`, stroke: c, "stroke-width": 3, "stroke-dasharray": steps.length > 3 ? "4 6" : "none" }));
+      steps.forEach(([t, s], i) => { ls.append(sv("circle", { cx: xs2[i], cy: y, r: 9, fill: "var(--surface)", stroke: c, "stroke-width": 3 }), txt(xs2[i], y + 28, t, { "font-size": 11.5 }), txt(xs2[i], y + 42, s, { "font-size": 10, fill: "var(--muted)" })); if (steps.length > 3 && i && i < steps.length) ls.append(sv("rect", { x: (xs2[i] + xs2[i - 1]) / 2 - 3, y: y - 20, width: 6, height: 40, rx: 2, fill: c, "fill-opacity": .45 })); });
+      return xs2;
+    };
+    const xa = lane(80, "THE OLD ORDER: COURTS, WASHINGS, VEILS", L.old, "var(--muted)"), xb = lane(220, "IN CHRIST: THE NEW AND LIVING WAY", L.new, "var(--accent)");
+    const ta = sv("circle", { r: 11, fill: "var(--muted)", cx: xa[0], cy: 80 }), tb = sv("circle", { r: 11, fill: "var(--accent)", cx: xb[0], cy: 220 });
+    const ca = txt(LW - 24, 46, "", { "font-size": 11, "text-anchor": "end", fill: "var(--muted)" }), cb = txt(LW - 24, 186, "", { "font-size": 11, "text-anchor": "end", fill: "var(--accent)" });
+    ls.append(ta, tb, ca, cb);
+    $("#scLanes").append(ls);
+    const mv = (n, a, b, ms) => new Promise(r => tween(a, b, ms, v => { n.setAttribute("cx", v); if (v === b) r(); }));
+    let racing = false;
+    const race = async () => {
+      if (racing) return; racing = true; ta.setAttribute("cx", xa[0]); tb.setAttribute("cx", xb[0]); ca.textContent = ""; cb.textContent = "";
+      const A = (async () => { for (let i = 1; i < xa.length; i++) { await sleep(500); await mv(ta, xa[i - 1], xa[i], 700); } ca.textContent = "arrives: one man, once a year"; })();
+      const B = (async () => { await mv(tb, xb[0], xb[2], 1400); cb.textContent = "arrives: every believer, with boldness"; })();
+      await Promise.all([A, B]); racing = false;
+    };
+    $("#scLanePlay").addEventListener("click", race);
+    onSee(ls, () => setTimeout(race, reduceMotion ? 0 : 300), .3);
+
+    // Hebrews 9 checklist
+    const hb = $("#scHeb9");
+    SC().heb9.forEach(([t, yes, r], i) => hb.append(el("div", { class: "hb-item " + (yes ? "yes" : "no"), style: { "--d": i * .12 + "s" } }, el("span", { class: "hb-mark", "aria-hidden": "true", text: yes ? "✓" : "–" }), el("b", { text: t }), el("span", { class: "ref", text: r }))));
+    hb.append(el("p", { class: "use hb-note", html: refify("The washings belonged to “various washings, and fleshly ordinances imposed until the time of reformation” (Heb 9:10). The writer’s destination is the most holy place: “having boldness to enter the Holiest by the blood of Jesus” (Heb 10:19).") }));
+    onSee(hb, () => hb.classList.add("go"), .05);
+  }

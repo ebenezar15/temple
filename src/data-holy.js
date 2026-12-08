@@ -112,3 +112,67 @@ DATA.wf.study.push({ t: "Out of darkness into light", q: ["Read Ephesians 2:11�
 DATA.wf.memory.push(["1 Peter 2:9", "“But you are a chosen generation, a royal priesthood, a holy nation, His own special people, that you may proclaim the praises of Him who called you out of darkness into His marvelous light.”"]);
 DATA.quiz.push({ q: "What did the stone barrier (soreg) in Herod’s temple warn Gentiles about?", a: ["Paying the temple tax", "Death if they went further in", "Washing before entering", "Bringing animals"], c: 1, x: "A warning stone found in 1871 says a foreigner who passes the barrier will be to blame for his own death. Paul says Christ “has broken down the middle wall of separation” (Eph 2:14)." });
 DATA.sc.glossary.push({ w: "soreg", t: "The dividing wall", d: "The barrier in Herod’s temple beyond which Gentiles could not go; compare Ephesians 2:14." });
+
+/* ===== "And there was no more sea" (Rev 21:1) ===== */
+DATA.sc.sea = [
+  { k: "laver", t: "The bronze laver", ref: "Exod 30:17–21; 38:8", d: "In the tabernacle a bronze laver stood between the altar and the tent, made from the bronze mirrors of the serving women. Aaron and his sons washed their hands and feet there before entering the tent, “lest they die” (Exod 30:20). Cleansing came before access.", cap: "wash, lest they die" },
+  { k: "sea", t: "Solomon’s Sea", ref: "1 Kgs 7:23–26, 39", d: "Solomon enlarged the laver into “the Sea”: cast bronze, ten cubits from brim to brim, five cubits high, thirty cubits around, its brim shaped like a lily blossom, standing on twelve oxen, three facing each direction. It held about two thousand baths and stood in the court, on the south-east side of the house.", cap: "the Sea: 10 cubits across" },
+  { k: "wash", t: "For the priests to wash in", ref: "2 Chr 4:6; Ps 24:3–4", d: "“The Sea was for the priests to wash in.” Before anyone approached the holy place, cleansing was required. “Who may ascend into the hill of the LORD? … He who has clean hands and a pure heart.” The Sea belonged to an order built on separation, sacrifice and ceremonial righteousness.", cap: "cleansing before approach" },
+  { k: "glass", t: "A sea of glass before the throne", ref: "Rev 4:6", d: "When John is shown heaven’s own throne room, there is still a sea: “before the throne there was a sea of glass, like crystal.” The heavenly counterpart of the temple’s Sea is calm, clear and still. Nothing in it moves; no one needs to wash.", cap: "a sea of glass, like crystal" },
+  { k: "fire", t: "The overcomers stand on it", ref: "Rev 15:2–3", d: "“I saw something like a sea of glass mingled with fire, and those who have the victory over the beast … standing on the sea of glass, having harps of God.” The washing place has become a place to stand and sing the song of Moses and of the Lamb, like Israel on the far shore of the Red Sea (Exod 15).", cap: "standing on the sea" },
+  { k: "none", t: "And there was no more sea", ref: "Rev 21:1; 22:1; 2 Cor 5:21", d: "In the new heaven and new earth, the new temple, “there was no more sea.” What the washing pointed to has arrived. Instead of a basin to wash in, “a pure river of water of life, clear as crystal, proceeding from the throne of God and of the Lamb” (22:1). “He made Him who knew no sin to be sin for us, that we might become the righteousness of God in Him.” The Sea disappeared because Righteousness Himself had come.", cap: "no more sea · the river of life" }
+];
+
+/* The sea through the whole Bible */
+DATA.sc.seaKeys = [["wash", "Washing and the temple", "var(--accent)"], ["chaos", "Chaos and the enemy", "var(--flame)"], ["death", "Death and the deep", "var(--babel)"], ["cross", "Crossing and separation", "var(--eden)"]];
+DATA.sc.seaThread = [
+  { ref: "Gen 1:2, 9–10", k: "chaos", t: "The deep is gathered", a: 90, d: "Creation begins with darkness on the face of the deep. God gathers the waters and sets limits for the sea." },
+  { ref: "Gen 7:11", k: "death", t: "The flood", a: 100, d: "The fountains of the great deep break up; the waters return to undo the world." },
+  { ref: "Exod 14–15", k: "cross", t: "Through the Red Sea", a: 80, d: "Israel passes through the sea while its enemies drown. Paul calls this a baptism “into Moses in the cloud and in the sea” (1 Cor 10:1–2)." },
+  { ref: "Exod 30:18", k: "wash", t: "The bronze laver", a: 55, d: "A small sea of washing between the altar and the tent." },
+  { ref: "1 Kgs 7:23", k: "wash", t: "Solomon’s Sea", a: 60, d: "The laver enlarged into a cast bronze sea on twelve oxen." },
+  { ref: "Ps 93:3–4", k: "chaos", t: "The floods lift their voice", a: 85, d: "“The LORD on high is mightier than the noise of many waters, than the mighty waves of the sea.”" },
+  { ref: "Jon 2:3–6", k: "death", t: "Jonah in the deep", a: 75, d: "“The deep closed around me … You have brought up my life from the pit.” Jesus calls it the sign of his own death and rising (Matt 12:40)." },
+  { ref: "Ezek 47:8–9", k: "wash", t: "The temple river heals the sea", a: 45, d: "Water flows from the temple into the sea, and “the waters are healed … everything will live wherever the river goes.”" },
+  { ref: "Dan 7:2–3", k: "chaos", t: "Beasts rise from the sea", a: 80, d: "Four beasts, the empires, come up out of the churning great sea." },
+  { ref: "Mark 4:39", k: "chaos", t: "Jesus stills the sea", a: 30, d: "“Peace, be still!” The wind ceased and there was a great calm. Only the Creator commands the sea." },
+  { ref: "Matt 3:15", k: "wash", t: "Jesus enters the waters", a: 26, d: "“It is fitting for us to fulfill all righteousness.” The one who needed no washing goes into the water for us." },
+  { ref: "Rev 4:6", k: "wash", t: "A sea of glass", a: 12, d: "Before the throne, a sea of glass like crystal: still and clear." },
+  { ref: "Rev 13:1", k: "chaos", t: "The beast from the sea", a: 40, d: "The enemy still rises from the sea in John’s vision." },
+  { ref: "Rev 15:2", k: "cross", t: "Standing on the sea", a: 10, d: "The overcomers stand on the sea of glass, singing the song of Moses." },
+  { ref: "Rev 20:13", k: "death", t: "The sea gives up its dead", a: 6, d: "“The sea gave up the dead who were in it.” Even the deep must release its captives." },
+  { ref: "Rev 21:1", k: "wash", t: "No more sea", a: 0, d: "Every role the sea played is finished: no more washing, no more chaos, no more death, no more separation." }
+];
+
+/* What the sea stood for, converging on Rev 21:1 */
+DATA.sc.seaMeanings = [
+  { k: "wash", t: "Washing before access", ref: "2 Chr 4:6; Heb 9:10", d: "The temple Sea stood for ceremonial cleansing before approach. Hebrews calls these “various washings … imposed until the time of reformation” (Heb 9:10). The reformation has come." },
+  { k: "chaos", t: "Chaos and the enemy", ref: "Isa 57:20; Dan 7:3; Rev 13:1", d: "“The wicked are like the troubled sea.” Beasts rise from it. In the new creation nothing remains that rages against God." },
+  { k: "death", t: "Death and the deep", ref: "Rev 20:13; Jon 2", d: "The sea held the dead until it gave them up. With death destroyed, the deep has no role left." },
+  { k: "cross", t: "Separation and distance", ref: "Rev 1:9; Exod 14", d: "John wrote from Patmos, cut off by the sea from the churches he loved. In the new creation nothing stands between God’s people, or between them and God (Rev 21:3)." }
+];
+
+/* Old order vs in Christ: the steps of approach */
+DATA.sc.lanes = {
+  old: [["Outer court", "where the people stand"], ["Bronze altar", "a sacrifice for sin"], ["The Sea", "priests wash"], ["Holy place", "priests only"], ["The veil", "closed"], ["Most holy place", "high priest, once a year"]],
+  new: [["Washed, sanctified, justified", "1 Cor 6:11"], ["A new and living way", "Heb 10:19–20"], ["Most holy place access", "“let us draw near” Heb 10:22"]]
+};
+
+/* Hebrews 9:1–10 — what the writer describes */
+DATA.sc.heb9 = [
+  ["The lampstand", true, "Heb 9:2"], ["The table and the showbread", true, "Heb 9:2"], ["The golden censer (or altar of incense)", true, "Heb 9:4"], ["The ark, manna, Aaron’s rod and the tablets", true, "Heb 9:4"],
+  ["The cherubim and the mercy seat", true, "Heb 9:5"], ["The second veil", true, "Heb 9:3"], ["The bronze altar in the court", false, "not described"], ["The laver or the Sea", false, "not described"], ["The outer court", false, "not described"]
+];
+
+DATA.wf.objections.push(
+  { k: "serious", q: "“‘No more sea’ just means there will be no oceans.”", refs: "Rev 4:6; 13:1; 20:13; 21:1",
+    not: "Revelation is a book of signs (Rev 1:1), and its sea carries meaning throughout.",
+    a: "John’s sea is a sea of glass before the throne (4:6), the source of the beast (13:1) and the keeper of the dead (20:13). Its removal says that everything it stood for is gone: the washing that pointed forward, the chaos, the death and the separation. Whatever the new creation’s geography, the point is the end of every barrier between God and his people." },
+  { k: "serious", q: "“The New Testament still talks about washing.”", refs: "Heb 10:22; 1 Cor 6:11; Titus 3:5; John 13:10",
+    not: "True: washing language continues.",
+    a: "But it describes something already done. “Having our bodies washed with pure water” (Heb 10:22) and “you were washed” (1 Cor 6:11) look back on a finished washing. “He who is bathed needs only to wash his feet, but is completely clean” (John 13:10). There is no further basin to pass before the presence." }
+);
+DATA.wf.study.push({ t: "No more sea", q: ["List every role the sea plays in Revelation (4:6; 13:1; 15:2; 20:13; 21:1). How does its removal answer each one?", "Hebrews 9:10 calls the washings temporary “until the time of reformation”. What washing do you still try to do before approaching God?"] });
+DATA.wf.memory.push(["Revelation 21:1", "“Now I saw a new heaven and a new earth, for the first heaven and the first earth had passed away. Also there was no more sea.”"]);
+DATA.quiz.push({ q: "According to 2 Chronicles 4:6, what was Solomon’s bronze Sea for?", a: ["Storing drinking water", "Washing the burnt offerings", "The priests to wash in", "Baptizing Gentiles"], c: 2, x: "“The Sea was for the priests to wash in.” The ten smaller lavers were for washing the burnt offerings. In the new creation “there was no more sea” (Rev 21:1)." });
+DATA.sc.glossary.push({ w: "yām", t: "Sea", d: "The name of Solomon’s great bronze basin (1 Kgs 7:23) and of the sea itself." }, { w: "baptismoi", t: "Washings", d: "The “various washings” of the old order, imposed “until the time of reformation” (Heb 9:10)." });
