@@ -1384,6 +1384,7 @@
 /*@@SANCT@@*/
 /*@@HOLY@@*/
 /*@@BODY@@*/
+/*@@TENT@@*/
 /*@@VEIL@@*/
 /*@@ANGELS@@*/
 /*@@BLOOD@@*/
@@ -1412,7 +1413,7 @@
     $$(".pc-art").forEach(n => n.append(fallbackArt(n.dataset.art, "4/3")));
     // illuminated medallion in each part banner
     const artFor = { garden: "garden", serpent: "serpent", babel: "zig", kings: "crown", prophets: "star", keys: "keys", sowing: "sower", warfare: "shield", sons: "union", mind: "butterfly", angels: "seraphs", blood: "blood", grave: "tomb", promise: "olive", connections: "web" };
-    const subArt = { secondveil: "union", bodytemple: "temple", supply: "crown", declare: "star", curses: "shield", seated: "crown", farabove: "star" };
+    const subArt = { secondveil: "union", bodytemple: "temple", tentdwelling: "temple", supply: "crown", declare: "star", curses: "shield", seated: "crown", farabove: "star" };
     $$("main .part-banner").forEach(pb => {
       const sub = pb.classList.contains("sub-banner");
       const kind = sub ? subArt[pb.id] : artFor[id];
@@ -1456,6 +1457,8 @@
       [initMnRom, "#mnWords"], [initMnVocab, "#mnVocab"], [initMnPath, "#mnPath"], [initMnCaptive, "#mnCaptive"], [initMnExchange, "#mnLies"], [initMnMeans, "#mnMeans"],
       [initMnFilter, "#mnFilter"], [initMnGlory, "#mnGlory"], [initMnMindset, "#mnMindset"], [initMnDaily, "#mnChecklist"], [initMnObjections, "#mnObjections"],
       [initBtLine, "#btLine"], [initBtPattern, "#btTemple"], [initBtCode, "#btHelix"], [initBtLive, "#btLive"], [initBtNumbers, "#btNumT"], [initBtHeart, "#btHeart"], [initBtZoom, "#btZoom"], [initBtBook, "#btLibrary"], [initBtFacts, "#btFacts"],
+      [initTnWhy, "#tnOutside"], [initTnSinai, "#tnSinai"], [initTnPattern, "#tnPattern"], [initTnContext, "#tnPlans"], [initTnCalf, "#tnGold"], [initTnGiving, "#tnGive"], [initTnCamp, "#tnZoom"],
+      [initTnTent, "#tnCover"], [initTnEden, "#tnEden"], [initTnGlory, "#tnCloud"], [initTnHistory, "#tnLanes"], [initTnFulfilled, "#tnThread"], [initTnClosing, "#tnGap"], [initTnStudy, "#tnQuestions"],
       [initVlTear, "#vlVeil"], [initVlAtone, "#vlAtone"], [initVlArk, "#vlArk"], [initVlLine, "#vlLine"], [initVlUnion, "#vlOrbit"], [initVlFace, "#vlFace"], [initVlLive, "#vlLive"],
       [initAnBadge, "#anBadge"], [initAnCouncil, "#anCouncil"], [initAnField, "#anField"], [initAnCherub, "#anCherubLine"], [initAnFaces, "#anFaces"], [initAnWheels, "#anWheel"], [initAnSeraph, "#anSeraph"],
       [initAnPrinces, "#anMap"], [initAnGrowth, "#anGrowth"], [initAnChoirs, "#anChoirs"], [initAnJesus, "#anJesus"], [initAnMyths, "#anMyths"], [initAnReview, "#anReview"], [initAnObjections, "#anObjections"],

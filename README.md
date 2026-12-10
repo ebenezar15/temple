@@ -98,6 +98,7 @@ Source lives in `src/`:
 | `src/data-mind.js`, `src/app-mind.js` | Content and interactive code for Part X: renewing the mind |
 | `src/data-sanct.js`, `src/app-sanct.js` | Part VIII add-on: “heavenly places” as the sanctuary (light, bread, incense) |
 | `src/data-body.js`, `src/app-body.js` | Part I add-on: your body is a temple (temple and cell parallels) |
+| `src/data-tent.js`, `src/app-tent.js` | Part I·c: the tabernacle, God’s dwelling among his people (Sinai, pattern, golden calf, giving, camp and tent, Eden echoes, glory and atonement, history, fulfilment) |
 | `src/data-veil.js`, `src/app-veil.js` | Part IX add-on: the second veil and full union with God |
 | `src/data-angels.js`, `src/app-angels.js` | Content, fact-check and interactive code for Part XI: the heavenly host |
 | `src/data-blood.js`, `src/app-blood.js` | Content, charts and interactive code for Part XII: why the blood was shed |
